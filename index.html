@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин электротехники "Чип" - Нальчик</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #ff6600;
+            --dark-color: #333;
+            --light-color: #f4f4f4;
+            --danger-color: #dc3545;
+            --success-color: #28a745;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Шапка сайта */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        .location {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #e55a00;
+            color: white;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 1px solid white;
+        }
+        
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+        
+        /* Основной контент */
+        .content {
+            padding: 2rem 0;
+            min-height: 70vh;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Главная страница */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .category-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .category-card h3 {
+            padding: 1rem;
+            text-align: center;
+            color: var(--primary-color);
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-img {
+            height: 200px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 3rem;
+        }
+        
+        .product-info {
+            padding: 1.2rem;
+        }
+        
+        .product-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .product-info p {
+            color: #666;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+        
+        .price {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .btn-add-to-cart {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        /* Корзина */
+        .cart-items {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cart-item-img {
+            width: 100px;
+            height: 80px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            border-radius: 4px;
+        }
+        
+        .cart-item-info {
+            flex-grow: 1;
+        }
+        
+        .cart-item-price {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .cart-summary {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .total {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            border-top: 2px solid #eee;
+            padding-top: 1rem;
+        }
+        
+        /* Панель администратора */
+        .admin-panel {
+            display: flex;
+            min-height: 70vh;
+        }
+        
+        .admin-sidebar {
+            width: 250px;
+            background-color: var(--dark-color);
+            color: white;
+            padding: 1.5rem 0;
+        }
+        
+        .admin-sidebar h3 {
+            padding: 0 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .admin-menu {
+            list-style: none;
+        }
+        
+        .admin-menu li {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .admin-menu li a {
+            display: block;
+            padding: 12px 1.5rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .admin-menu li a:hover, .admin-menu li.active a {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .admin-content {
+            flex-grow: 1;
+            padding: 1.5rem;
+            background-color: #f0f2f5;
+        }
+        
+        .admin-section {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+        }
+        
+        .admin-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #eee;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        table th, table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        table tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status-active {
+            background-color: #d4edda;
+            color: var(--success-color);
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        /* Подвал сайта */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info li i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .admin-panel {
+                flex-direction: column;
+            }
+            
+            .admin-sidebar {
+                width: 100%;
+                margin-bottom: 1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 1rem;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.5rem;
+            }
+            
+            .auth-buttons {
+                margin-top: 1rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .categories, .products {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-microchip"></i>
+                <div>
+                    <h1>Чип <span>Электротехника</span></h1>
+                    <div class="location">Нальчик, ул. Электротехническая, 15</div>
+                </div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showSection('home')">Главная</a></li>
+                    <li><a href="#" onclick="showSection('catalog')">Каталог</a></li>
+                    <li><a href="#" onclick="showSection('cart')">Корзина</a></li>
+                    <li><a href="#" onclick="showSection('contacts')">Контакты</a></li>
+                </ul>
+            </nav>
+            
+            <div class="auth-buttons">
+                <button class="btn btn-outline" onclick="showSection('user-profile')">Личный кабинет</button>
+                <button class="btn btn-primary" onclick="showAdminPanel()">Панель администратора</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <div class="container content">
+        <!-- Главная страница (по умолчанию видимая) -->
+        <section id="home-section">
+            <div class="hero">
+                <h2>Электротехника в Нальчике</h2>
+                <p>Магазин "Чип" предлагает широкий ассортимент электротехнических товаров для дома, офиса и промышленности. Доставка по Нальчику и всей Кабардино-Балкарии.</p>
+                <a href="#" class="btn btn-primary" onclick="showSection('catalog')">Перейти в каталог</a>
+            </div>
+            
+            <h2>Популярные категории</h2>
+            <div class="categories">
+                <div class="category-card">
+                    <div class="product-img">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Освещение</h3>
+                </div>
+                <div class="category-card">
+                    <div class="product-img">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3>Розетки и выключатели</h3>
+                </div>
+                <div class="category-card">
+                    <div class="product-img">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Инструменты</h3>
+                </div>
+                <div class="category-card">
+                    <div class="product-img">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Автоматика и защита</h3>
+                </div>
+            </div>
+            
+            <h2>Рекомендуемые товары</h2>
+            <div class="products">
+                <div class="product-card">
+                    <div class="product-img">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="product-info">
+                        <h4>Светодиодная лента 5м</h4>
+                        <p>Многоцветная светодиодная лента с пультом управления, IP65</p>
+                        <div class="price">1 250 руб.</div>
+                        <button class="btn-add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <div class="product-info">
+                        <h4>Розетка с заземлением</h4>
+                        <p>Евророзетка с заземлением, белая, Schneider Electric</p>
+                        <div class="price">450 руб.</div>
+                        <button class="btn-add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="product-info">
+                        <h4>Отвертка набор 6 предметов</h4>
+                        <p>Набор отверток для точных работ, изолированные рукоятки</p>
+                        <div class="price">890 руб.</div>
+                        <button class="btn-add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="product-info">
+                        <h4>Автоматический выключатель</h4>
+                        <p>Автоматический выключатель 16А, однополюсный, IEK</p>
+                        <div class="price">320 руб.</div>
+                        <button class="btn-add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Каталог товаров -->
+        <section id="catalog-section" class="hidden">
+            <h2>Каталог товаров</h2>
+            <div class="categories">
+                <div class="category-card" onclick="showCategory('lighting')">
+                    <div class="product-img">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Освещение</h3>
+                </div>
+                <div class="category-card" onclick="showCategory('sockets')">
+                    <div class="product-img">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3>Розетки и выключатели</h3>
+                </div>
+                <div class="category-card" onclick="showCategory('tools')">
+                    <div class="product-img">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Инструменты</h3>
+                </div>
+                <div class="category-card" onclick="showCategory('automation')">
+                    <div class="product-img">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Автоматика и защита</h3>
+                </div>
+                <div class="category-card" onclick="showCategory('cables')">
+                    <div class="product-img">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Кабели и провода</h3>
+                </div>
+                <div class="category-card" onclick="showCategory('smart-home')">
+                    <div class="product-img">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Умный дом</h3>
+                </div>
+            </div>
+            
+            <div id="category-products" class="products"></div>
+        </section>
+        
+        <!-- Корзина -->
+        <section id="cart-section" class="hidden">
+            <h2>Корзина покупок</h2>
+            <div class="cart-items">
+                <div class="cart-item">
+                    <div class="cart-item-img">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="cart-item-info">
+                        <h4>Светодиодная лента 5м</h4>
+                        <p>Количество: 1</p>
+                    </div>
+                    <div class="cart-item-price">1 250 руб.</div>
+                </div>
+                <div class="cart-item">
+                    <div class="cart-item-img">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <div class="cart-item-info">
+                        <h4>Розетка с заземлением</h4>
+                        <p>Количество: 2</p>
+                    </div>
+                    <div class="cart-item-price">900 руб.</div>
+                </div>
+            </div>
+            
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Товары (3)</span>
+                    <span>2 150 руб.</span>
+                </div>
+                <div class="summary-row">
+                    <span>Доставка</span>
+                    <span>300 руб.</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Итого</span>
+                    <span>2 450 руб.</span>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1.5rem; padding: 12px;">Оформить заказ</button>
+            </div>
+        </section>
+        
+        <!-- Контакты -->
+        <section id="contacts-section" class="hidden">
+            <h2>Контакты</h2>
+            <div class="admin-section">
+                <h3>Магазин электротехники "Чип" в Нальчике</h3>
+                <p>Мы находимся в центре Нальчика и предлагаем широкий ассортимент электротехнических товаров.</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                    <div>
+                        <h4>Контактная информация</h4>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt"></i> г. Нальчик, ул. Электротехническая, 15</li>
+                            <li><i class="fas fa-phone"></i> +7 (8662) 55-55-55</li>
+                            <li><i class="fas fa-envelope"></i> info@chip-nalchik.ru</li>
+                            <li><i class="fas fa-clock"></i> Пн-Пт: 9:00-19:00, Сб-Вс: 10:00-17:00</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Реквизиты</h4>
+                        <p>ООО "Чип Электротехника"</p>
+                        <p>ИНН: 0701234567</p>
+                        <p>ОГРН: 1234567890123</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Личный кабинет пользователя -->
+        <section id="user-profile-section" class="hidden">
+            <h2>Личный кабинет</h2>
+            <div class="admin-section">
+                <h3>Мои данные</h3>
+                <form>
+                    <div class="form-group">
+                        <label for="user-name">Имя</label>
+                        <input type="text" id="user-name" class="form-control" value="Шокумов Шамиль">
+                    </div>
+                    <div class="form-group">
+                        <label for="user-email">Email</label>
+                        <input type="email" id="user-email" class="form-control" value="Shamil@gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="user-phone">Телефон</label>
+                        <input type="tel" id="user-phone" class="form-control" value="+79289109265">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+                </form>
+            </div>
+            
+            <div class="admin-section">
+                <h3>История заказов</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Номер заказа</th>
+                            <th>Дата</th>
+                            <th>Сумма</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#2023-0456</td>
+                            <td>15.10.2023</td>
+                            <td>3 450 руб.</td>
+                            <td><span class="status status-active">Доставлен</span></td>
+                        </tr>
+                        <tr>
+                            <td>#2023-0389</td>
+                            <td>02.10.2023</td>
+                            <td>5 120 руб.</td>
+                            <td><span class="status status-active">Доставлен</span></td>
+                        </tr>
+                        <tr>
+                            <td>#2023-0521</td>
+                            <td>25.10.2023</td>
+                            <td>2 450 руб.</td>
+                            <td><span class="status status-pending">В обработке</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Панель администратора -->
+        <section id="admin-section" class="hidden">
+            <h2>Панель администратора</h2>
+            <div class="admin-panel">
+                <div class="admin-sidebar">
+                    <h3>Управление магазином</h3>
+                    <ul class="admin-menu">
+                        <li class="active" onclick="showAdminTab('dashboard')"><a href="#">Главная панель</a></li>
+                        <li onclick="showAdminTab('orders')"><a href="#">Заказы</a></li>
+                        <li onclick="showAdminTab('products')"><a href="#">Товары</a></li>
+                        <li onclick="showAdminTab('categories')"><a href="#">Категории</a></li>
+                        <li onclick="showAdminTab('customers')"><a href="#">Клиенты</a></li>
+                        <li onclick="showAdminTab('settings')"><a href="#">Настройки</a></li>
+                        <li><a href="#" onclick="showSection('home')">Вернуться на сайт</a></li>
+                    </ul>
+                </div>
+                
+                <div class="admin-content">
+                    <!-- Главная панель администратора -->
+                    <div id="admin-dashboard" class="admin-tab">
+                        <div class="admin-section">
+                            <h3>Общая статистика</h3>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                                <div style="background: #e3f2fd; padding: 1.5rem; border-radius: 8px;">
+                                    <h4 style="margin-bottom: 0.5rem; color: #1976d2;">Заказов сегодня</h4>
+                                    <p style="font-size: 2rem; font-weight: bold;">12</p>
+                                </div>
+                                <div style="background: #f3e5f5; padding: 1.5rem; border-radius: 8px;">
+                                    <h4 style="margin-bottom: 0.5rem; color: #7b1fa2;">Новых клиентов</h4>
+                                    <p style="font-size: 2rem; font-weight: bold;">8</p>
+                                </div>
+                                <div style="background: #e8f5e9; padding: 1.5rem; border-radius: 8px;">
+                                    <h4 style="margin-bottom: 0.5rem; color: #388e3c;">Выручка</h4>
+                                    <p style="font-size: 2rem; font-weight: bold;">54 230 руб.</p>
+                                </div>
+                                <div style="background: #fff3e0; padding: 1.5rem; border-radius: 8px;">
+                                    <h4 style="margin-bottom: 0.5rem; color: #f57c00;">Товаров в наличии</h4>
+                                    <p style="font-size: 2rem; font-weight: bold;">342</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="admin-section">
+                            <h3>Последние заказы</h3>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Номер</th>
+                                        <th>Клиент</th>
+                                        <th>Дата</th>
+                                        <th>Сумма</th>
+                                        <th>Статус</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#2023-0521</td>
+                                        <td>Иван Петров</td>
+                                        <td>25.10.2023</td>
+                                        <td>2 450 руб.</td>
+                                        <td><span class="status status-pending">В обработке</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#2025-0520</td>
+                                        <td>Анна Сидорова</td>
+                                        <td>24.10.2025</td>
+                                        <td>4 780 руб.</td>
+                                        <td><span class="status status-active">Доставлен</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#2025-0519</td>
+                                        <td>Сергей Иванов</td>
+                                        <td>23.10.2025</td>
+                                        <td>7 120 руб.</td>
+                                        <td><span class="status status-active">Доставлен</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Управление заказами -->
+                    <div id="admin-orders" class="admin-tab hidden">
+                        <div class="admin-section">
+                            <h3>Управление заказами</h3>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Номер</th>
+                                        <th>Клиент</th>
+                                        <th>Дата</th>
+                                        <th>Сумма</th>
+                                        <th>Статус</th>
+                                        <th>Действия</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#2025-0521</td>
+                                        <td>Иван Петров</td>
+                                        <td>25.10.2025</td>
+                                        <td>2 450 руб.</td>
+                                        <td><span class="status status-pending">В обработке</span></td>
+                                        <td>
+                                            <button class="btn btn-primary" style="padding: 5px 10px; font-size: 0.9rem;">Подробнее</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#2025-0518</td>
+                                        <td>Мария Козлова</td>
+                                        <td>22.10.2025</td>
+                                        <td>3 210 руб.</td>
+                                        <td><span class="status status-pending">В обработке</span></td>
+                                        <td>
+                                            <button class="btn btn-primary" style="padding: 5px 10px; font-size: 0.9rem;">Подробнее</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#2025-0515</td>
+                                        <td>Алексей Смирнов</td>
+                                        <td>20.10.2025</td>
+                                        <td>5 640 руб.</td>
+                                        <td><span class="status status-active">Доставлен</span></td>
+                                        <td>
+                                            <button class="btn btn-primary" style="padding: 5px 10px; font-size: 0.9rem;">Подробнее</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Управление товарами -->
+                    <div id="admin-products" class="admin-tab hidden">
+                        <div class="admin-section">
+                            <h3>Управление товарами</h3>
+                            <button class="btn btn-primary" style="margin-bottom: 1.5rem;">Добавить новый товар</button>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Название</th>
+                                        <th>Категория</th>
+                                        <th>Цена</th>
+                                        <th>Наличие</th>
+                                        <th>Действия</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>001</td>
+                                        <td>Светодиодная лента 5м</td>
+                                        <td>Освещение</td>
+                                        <td>1 250 руб.</td>
+                                        <td>12 шт.</td>
+                                        <td>
+                                            <button class="btn btn-primary" style="padding: 5px 10px; font-size: 0.9rem; margin-right: 5px;">Изменить</button>
+                                            <button class="btn" style="padding: 5px 10px; font-size: 0.9rem; background-color: #f8f9fa;">Удалить</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>002</td>
+                                        <td>Розетка с заземлением</td>
+                                        <td>Розетки и выключатели</td>
+                                        <td>450 руб.</td>
+                                        <td>24 шт.</td>
+                                        <td>
+                                            <button class="btn btn-primary" style="padding: 5px 10px; font-size: 0.9rem; margin-right: 5px;">Изменить</button>
+                                            <button class="btn" style="padding: 5px 10px; font-size: 0.9rem; background-color: #f8f9fa;">Удалить</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Подвал сайта -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>Магазин "Чип"</h3>
+                <p>Электротехника для дома, офиса и промышленности в Нальчике. Широкий ассортимент, качественные товары, доступные цены.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Категории</h3>
+                <ul>
+                    <li><a href="#" onclick="showSection('catalog')">Освещение</a></li>
+                    <li><a href="#" onclick="showSection('catalog')">Розетки и выключатели</a></li>
+                    <li><a href="#" onclick="showSection('catalog')">Инструменты</a></li>
+                    <li><a href="#" onclick="showSection('catalog')">Автоматика и защита</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <ul class="contact-info">
+                    <li><i class="fas fa-map-marker-alt"></i> г. Нальчик, ул. Электротехническая, 15</li>
+                    <li><i class="fas fa-phone"></i> +7 (8662) 55-55-55</li>
+                    <li><i class="fas fa-envelope"></i> info@chip-nalchik.ru</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Режим работы</h3>
+                <ul>
+                    <li>Понедельник - Пятница: 9:00-19:00</li>
+                    <li>Суббота: 10:00-17:00</li>
+                    <li>Воскресенье: 10:00-15:00</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                &copy; 2025 Магазин электротехники "Чип" в Нальчике. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Функция для переключения между разделами сайта
+        function showSection(sectionId) {
+            // Скрываем все разделы
+            const sections = document.querySelectorAll('.content > section');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Показываем выбранный раздел
+            const activeSection = document.getElementById(sectionId + '-section');
+            if (activeSection) {
+                activeSection.classList.remove('hidden');
+            }
+            
+            return false;
+        }
+        
+        // Функция для отображения панели администратора
+        function showAdminPanel() {
+            showSection('admin');
+            showAdminTab('dashboard');
+            return false;
+        }
+        
+        // Функция для переключения вкладок в панели администратора
+        function showAdminTab(tabId) {
+            // Скрываем все вкладки
+            const tabs = document.querySelectorAll('.admin-tab');
+            tabs.forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Показываем выбранную вкладку
+            const activeTab = document.getElementById('admin-' + tabId);
+            if (activeTab) {
+                activeTab.classList.remove('hidden');
+            }
+            
+            // Обновляем активный пункт меню
+            const menuItems = document.querySelectorAll('.admin-menu li');
+            menuItems.forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Находим и активируем соответствующий пункт меню
+            const activeMenuItem = document.querySelector(`.admin-menu li[onclick*="${tabId}"]`);
+            if (activeMenuItem) {
+                activeMenuItem.classList.add('active');
+            }
+            
+            return false;
+        }
+        
+        // Функция для отображения товаров в категории
+        function showCategory(category) {
+            const categoryProducts = document.getElementById('category-products');
+            let productsHTML = '';
+            
+            // В реальном приложении здесь будет запрос к базе данных
+            if (category === 'lighting') {
+                productsHTML = `
+                    <div class="product-card">
+                        <div class="product-img">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="product-info">
+                            <h4>Светодиодная лента 5м</h4>
+                            <p>Многоцветная светодиодная лента с пультом управления, IP65</p>
+                            <div class="price">1 250 руб.</div>
+                            <button class="btn-add-to-cart">Добавить в корзину</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="product-info">
+                            <h4>Светильник LED потолочный</h4>
+                            <p>Круглый светильник 30Вт, теплый свет</p>
+                            <div class="price">2 100 руб.</div>
+                            <button class="btn-add-to-cart">Добавить в корзину</button>
+                        </div>
+                    </div>
+                `;
+            } else if (category === 'sockets') {
+                productsHTML = `
+                    <div class="product-card">
+                        <div class="product-img">
+                            <i class="fas fa-plug"></i>
+                        </div>
+                        <div class="product-info">
+                            <h4>Розетка с заземлением</h4>
+                            <p>Евророзетка с заземлением, белая, Schneider Electric</p>
+                            <div class="price">450 руб.</div>
+                            <button class="btn-add-to-cart">Добавить в корзину</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">
+                            <i class="fas fa-toggle-on"></i>
+                        </div>
+                        <div class="product-info">
+                            <h4>Выключатель одноклавишный</h4>
+                            <p>Выключатель скрытого монтажа, Legrand</p>
+                            <div class="price">380 руб.</div>
+                            <button class="btn-add-to-cart">Добавить в корзину</button>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            categoryProducts.innerHTML = productsHTML;
+            showSection('catalog');
+        }
+        
+        // Инициализация: показываем главную страницу при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            // Устанавливаем обработчики для кнопок "Добавить в корзину"
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('btn-add-to-cart')) {
+                    alert('Товар добавлен в корзину!');
+                    // В реальном приложении здесь будет логика добавления товара в корзину
+                }
+            });
+        });
+    </script>
+</body>
+</html>
